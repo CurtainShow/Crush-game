@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap");
+
+:root {
+  --crush-bg: #0a0a0f;
+  --crush-card: #111118;
+  --crush-gold: #e8d5c4;
+  --crush-muted: #5a4d42;
+  --crush-danger: #ff5577;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background: var(--crush-bg);
+}
+
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  background: var(--crush-bg);
+  color: var(--crush-gold);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 0;
+}
+
+/* Card swipe hint animation */
+@keyframes pulse-border {
+  0%,
+  100% {
+    border-color: rgba(255, 255, 255, 0.06);
+  }
+  50% {
+    border-color: rgba(232, 213, 196, 0.15);
+  }
+}
+
+.card-idle {
+  animation: pulse-border 3s ease-in-out infinite;
+}
+
+/* Safe area for notched phones */
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.safe-top {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
